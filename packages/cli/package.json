@@ -1,0 +1,22 @@
+{
+  "name": "@clarity-audit/cli",
+  "version": "1.0.0",
+  "description": "Clarity 5 AI Auditor CLI tool",
+  "main": "dist/index.js",
+  "bin": {
+    "clarity-audit": "./bin/audit.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node bin/audit.js",
+    "test": "echo \"Error: no test specified\" && exit 0"
+  },
+  "dependencies": {
+    "@clarity-audit/analyzer": "workspace:*",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.3"
+  }
+}

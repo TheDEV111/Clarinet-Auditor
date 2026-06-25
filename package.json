@@ -1,0 +1,16 @@
+{
+  "name": "clarinet-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clarity 5 AI Auditor and Vulnerability Scanner Monorepo",
+  "scripts": {
+    "build": "pnpm --filter \"@clarity-audit/*\" run build",
+    "dev": "pnpm --filter @clarity-audit/web dev",
+    "cli": "pnpm --filter @clarity-audit/cli start",
+    "test": "pnpm --filter \"@clarity-audit/*\" test",
+    "benchmark": "pnpm --filter @clarity-audit/analyzer run benchmark"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

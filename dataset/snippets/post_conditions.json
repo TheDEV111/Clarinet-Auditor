@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-006",
+    "category": "Post-conditions absence",
+    "contract_name": "unchecked-transfer-mint",
+    "code": ";; Unchecked transaction response buy flow\n(define-public (buy-token-mint (amount uint))\n  (begin\n    ;; Vulnerability: ignores the return response of stx-transfer?\n    ;; This allows users to claim mint state transitions even if the transfer fails.\n    (stx-transfer? amount tx-sender (as-contract tx-sender))\n    (ok true)\n  )\n)",
+    "vulnerability_line": 7,
+    "severity": "critical",
+    "description": "Ignores the response status returned by the stx-transfer? function. If the sender's account has insufficient funds, the transfer will fail (returning err), but the mint transaction continues and returns success (ok true).",
+    "recommendation": "Wrap the transfer call in a guard condition such as: (try! (stx-transfer? amount tx-sender (as-contract tx-sender))) to automatically revert the transaction on transfer failures."
+  }
+]

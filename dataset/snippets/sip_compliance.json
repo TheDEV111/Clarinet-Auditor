@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-003",
+    "category": "SIP compliance gaps",
+    "contract_name": "sip-010-token-draft",
+    "code": ";; Vulnerable Fungible Token transfer implementation\n(impl-trait 'SP3FBR2AGK5H9QBDWX5ADEP6A37AZ6XX1Y78GE95A.sip-010-trait-ft-standard.sip-010-trait)\n\n;; Vulnerability: missing the required (optional (buff 34)) memo parameter\n(define-public (transfer (amount uint) (sender principal) (recipient principal))\n  (begin\n    ;; Transfer logic lacking memo logs\n    (ok true)\n  )\n)",
+    "vulnerability_line": 5,
+    "severity": "high",
+    "description": "The transfer function signature violates the SIP-010 fungible token standard by omitting the fourth parameter 'memo' (optional (buff 34)). External protocols relying on dynamic trait compliance calls will fail to interact with this token.",
+    "recommendation": "Update the transfer signature to match standard: (transfer (amount uint) (sender principal) (recipient principal) (memo (optional (buff 34)))) and print the memo block if present using log events."
+  }
+]

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log*
+
+# Next.js build and cache
+.next/
+out/
+
+# TypeScript build outputs
+dist/
+*.tsbuildinfo
+
+# Local Environment Variables (Keeps keys secure)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Operating System files
+.DS_Store
+Thumbs.db

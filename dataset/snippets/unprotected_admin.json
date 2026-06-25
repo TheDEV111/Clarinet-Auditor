@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-005",
+    "category": "Unprotected admin functions",
+    "contract_name": "arbitrary-admin-change",
+    "code": ";; Unprotected contract settings\n(define-data-var fee-rate uint u10)\n(define-data-var admin principal tx-sender)\n\n(define-public (set-fee-rate (new-rate uint))\n  (begin\n    ;; Vulnerability: missing guard verifying caller is admin\n    (var-set fee-rate new-rate)\n    (ok true)\n  )\n)",
+    "vulnerability_line": 6,
+    "severity": "critical",
+    "description": "Administrative update function 'set-fee-rate' lacks asserts or conditional guards checking the identity of the contract-caller or tx-sender. Any external account can alter the swap fee structure.",
+    "recommendation": "Insert a caller assertion: (asserts! (is-eq contract-caller (var-get admin)) (err u403)) prior to altering the fee state."
+  }
+]

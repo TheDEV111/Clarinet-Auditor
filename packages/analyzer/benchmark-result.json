@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-06-25T10:08:53.645Z",
+  "mode": "mock",
+  "metrics": {
+    "totalEvaluations": 218,
+    "truePositives": 216,
+    "trueNegatives": 2,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "detectionRatePercentage": 100,
+    "falsePositiveRatePercentage": 0,
+    "avgLatencySeconds": 0.15
+  },
+  "passed": true
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-004",
+    "category": "Missing error handling",
+    "contract_name": "unsafe-vault-withdrawal",
+    "code": ";; Unsafe Vault Map Read\n(define-map deposits principal uint)\n\n(define-public (withdraw)\n  (let\n    (\n      ;; Vulnerability: using unwrap-panic on storage map\n      (amount (unwrap-panic (map-get? deposits tx-sender)))\n    )\n    (begin\n      (map-delete deposits tx-sender)\n      (as-contract (stx-transfer? amount tx-sender contract-caller))\n    )\n  )\n)",
+    "vulnerability_line": 8,
+    "severity": "medium",
+    "description": "Uses 'unwrap-panic' on map-get? read logic. If a user without a deposit calls this function, the entire transaction aborts abruptly with a runtime panic rather than returning a readable error code. This breaks graceful error detection in calling clients.",
+    "recommendation": "Use 'unwrap!' with a typed error response code: (unwrap! (map-get? deposits tx-sender) (err u404)) instead of unwrap-panic."
+  }
+]

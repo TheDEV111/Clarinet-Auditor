@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-001",
+    "category": "Improper principal checks",
+    "contract_name": "vulnerable-escrow",
+    "code": ";; Vulnerable Escrow contract using tx-sender\n(define-data-var contract-owner principal tx-sender)\n\n(define-public (release-funds)\n  (begin\n    ;; Vulnerability: tx-sender checks are susceptible to phishing\n    (asserts! (is-eq tx-sender (var-get contract-owner)) (err u100))\n    (as-contract (stx-transfer? u1000 tx-sender (var-get contract-owner)))\n  )\n)",
+    "vulnerability_line": 7,
+    "severity": "high",
+    "description": "Uses 'tx-sender' for critical ownership checks in release-funds. If an admin interacts with a malicious contract, that contract can call release-funds and pass the check because 'tx-sender' remains the original transaction sender.",
+    "recommendation": "Use 'contract-caller' instead of 'tx-sender' for administrative authorization guards."
+  }
+]

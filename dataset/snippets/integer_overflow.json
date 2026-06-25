@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CLAR-VULN-002",
+    "category": "Integer overflow / underflow",
+    "contract_name": "capped-token-mint",
+    "code": ";; Stacks Capped Token Mint Logic\n(define-data-var total-supply uint u0)\n(define-constant MAX_SUPPLY u1000000)\n\n(define-public (mint (amount uint))\n  (begin\n    ;; Vulnerability: missing checks for MAX_SUPPLY limit. \n    ;; Although native addition will abort on maximum uint128 overflow,\n    ;; it bypasses the contract's logical business cap (MAX_SUPPLY).\n    (var-set total-supply (+ (var-get total-supply) amount))\n    (ok true)\n  )\n)",
+    "vulnerability_line": 10,
+    "severity": "medium",
+    "description": "Mint function adds to the total supply without asserting if the new total exceeds the logical maximum cap MAX_SUPPLY. This allows the total supply of tokens in circulation to exceed the defined limit.",
+    "recommendation": "Add a guard assertion: (asserts! (<= (+ (var-get total-supply) amount) MAX_SUPPLY) (err u101)) before updating the state."
+  }
+]
